@@ -51,3 +51,18 @@ fn the_example_keys_are_the_placeholder_until_replaced_and_the_hub_refuses_it() 
     assert_eq!(catalog.dashboards[0].public_key, catalog.dashboards[1].public_key);
     Ok(())
 }
+
+/// The release key compiled into the hub, which signs both example dashboards.
+const RELEASE_KEY_FILE: &str = include_str!("../eario-release.pub");
+
+#[test]
+fn the_example_keys_are_the_eario_release_key() -> TestResult {
+    let catalog: Catalog = serde_json::from_str(EXAMPLE)?;
+    let key_line = RELEASE_KEY_FILE.lines().nth(1).ok_or("the key file has a key line")?;
+    for entry in &catalog.dashboards {
+        if entry.public_key != PLACEHOLDER {
+            assert_eq!(entry.public_key, key_line, "{:?}", entry.slug);
+        }
+    }
+    Ok(())
+}

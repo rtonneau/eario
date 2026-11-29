@@ -57,9 +57,9 @@ Verified by automated tests unless noted.
 | Signed releases: executables `<slug>-<target triple>[.exe]`, `SHA256SUMS.txt` signed with minisign (`SHA256SUMS.txt.minisig`, pre-hashed), the key as `minisign.pub`; the executable is run (`--eario-manifest`) only once signature, SHA-256 and a trusted key agree | Works; unit and integration tests with real minisign signatures |
 | Key trust: status `catalog`, `pinned`, `unknown`, `accepted` or `changed`; an unknown or changed key is accepted only by the SHA-256 of its whole key line, in the terminal or with `--accept-key`, never by `--yes`; the key is pinned per repository | Works; tests, including that an executable signed with a key not trusted is never run |
 | Update of an installed dashboard from the hub (one step for a pinned key, or with a preview), only to a strictly newer manifest version; check at start (can be turned off) and on "Check now"; rollback to the one previous version | Works; tests and Chromium |
-| Catalogs: `catalog.json` of a GitHub repository, added and removed in the hub or with `eario-hub catalog`; `rtonneau/eario-catalog` is read until removed; format in [publishing-a-dashboard.md](development/publishing-a-dashboard.md) | Works; the catalog repository itself does not exist yet |
+| Catalogs: `catalog.json` of a GitHub repository, added and removed in the hub or with `eario-hub catalog`; `rtonneau/eario-catalog` is read until removed; format in [publishing-a-dashboard.md](development/publishing-a-dashboard.md) | Works; `rtonneau/eario-catalog` exists and lists data-explorer and signal-lab with the Eario release key, but no hub has read it yet and no release signed with that key exists |
 | Several dashboards in one repository's release, installed one at a time by slug (`eario-hub install owner/repo --slug <slug>`, a catalog entry's `slug`) | Works; hub tests and Chromium |
-| Hub self-update from the latest release of `rtonneau/eario`, verified with the Eario release key compiled into the hub (`eario-hub self-update`, a button in the hub view); the hub restarts and re-attaches to the running dashboards | Works with a test key; disabled in a build that holds the placeholder key (`self_update_not_configured`), which is every build until the release key is committed |
+| Hub self-update from the latest release of `rtonneau/eario`, verified with the Eario release key compiled into the hub (`eario-hub self-update`, a button in the hub view); the hub restarts and re-attaches to the running dashboards | Works with a test key; disabled in a build that holds the placeholder key (`self_update_not_configured`); the release key is committed, but no release signed with it exists yet |
 | `eario-hub` command line: `catalog list\|add\|remove`, `install [--slug]`, `check`, `update`, `rollback`, `check-at-start`, `self-update`, `--version`, `--yes`, `--accept-key`, `help`; works beside a running hub, under the hub directory's lock | Works; tests drive the real executable |
 | Hub view for all of the above: install dialog with the key shown and trusted explicitly, update and rollback, catalogs, the check setting, self-update | Works; Vitest, and Chromium with axe-core in both themes (`hub.spec.ts`) |
 | Reusable release workflow for any dashboard repository (`release-dashboard.yml`), used by Eario's own `release.yml` for the examples and the hub; see [publishing-a-dashboard.md](development/publishing-a-dashboard.md) | Written and checked, never run on GitHub (see Not verified) |
@@ -188,9 +188,9 @@ On Windows 11, Rust 1.99.1, Node.js 25.6.1:
   the release key's secrets and a tag. The apt version of minisign on the
   runner, `rustup toolchain install` without an argument and `gh release view`
   finding a draft by its tag are assumed, and the workflow fails the job if
-  they do not hold. Eario's release stops before building while
-  `crates/eario-hub/eario-release.pub` is the placeholder, so no hub has ever
-  updated itself from a real release. The steps that only the maintainer can
+  they do not hold. The release key is committed in
+  `crates/eario-hub/eario-release.pub`, but no release has been signed with
+  it, so no hub has ever updated itself from a real release. The steps that only the maintainer can
   do are listed in the
   [development guide](development/guide.md#what-only-the-maintainer-can-do).
 - **Opening the default browser** (`webbrowser::open`). The code path exists;

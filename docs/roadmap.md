@@ -129,8 +129,8 @@ M11's "Updating an installed dashboard from the hub". What landed:
 
 What remains of it:
 
-- The first real release: the maintainer's steps (release key, secrets, the
-  catalog repository, a tag) are in the
+- The first real release: the release key and the catalog repository exist;
+  the secrets and a tag remain, as listed in the
   [development guide](development/guide.md#what-only-the-maintainer-can-do).
   The workflows and the self-update have never run against GitHub.
 - Private repositories and access tokens, which also lift the unauthenticated

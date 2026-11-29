@@ -269,9 +269,8 @@ Rules the hub applies:
   its SHA-256.
 
 An example listing `data-explorer` and `signal-lab` from `rtonneau/eario` is
-[`docs/catalog/catalog.json`](../catalog/catalog.json). Its `public_key` is a
-placeholder, `REPLACE-WITH-THE-KEY-LINE-OF-THE-EARIO-RELEASE-KEY`, which is not
-a key: the catalog lists with it, and installs from it are refused until you
-replace it with the key line of the Eario release key. A test
+[`docs/catalog/catalog.json`](../catalog/catalog.json), a copy of the
+`catalog.json` of `rtonneau/eario-catalog`; its `public_key` is the key line of
+the Eario release key (`crates/eario-hub/eario-release.pub`). A test
 (`crates/eario-hub/tests/catalog_example.rs`) reads the file with the same type
 the hub uses, so the example cannot drift from the format.
