@@ -393,22 +393,21 @@ entry with a `slug`); it finds its own executable by name.
 
 ### What only the maintainer can do
 
-Nothing below can be done from the repository's source alone, and none of it
-has been done yet. In this order:
+Nothing below can be done from the repository's source alone. In this order:
 
-1. Make the Eario release key pair, as in
-   [The signing key](publishing-a-dashboard.md#the-signing-key). Keep
-   `minisign.key` and a backup outside the repository.
-2. Replace `crates/eario-hub/eario-release.pub` with that key's `minisign.pub`
-   and commit it. The hub's unit test accepts only the placeholder or a valid
-   key.
+1. Done (2026-11-29): the Eario release key pair, as in
+   [The signing key](publishing-a-dashboard.md#the-signing-key), key ID
+   `9628EB63EE8BC0B8`. Keep `minisign.key` and a backup outside the
+   repository.
+2. Done: `crates/eario-hub/eario-release.pub` is that key's `minisign.pub`.
+   The hub's unit test accepts only the placeholder or a valid key.
 3. In the Actions secrets of `rtonneau/eario`, set `MINISIGN_SECRET_KEY` and
    `MINISIGN_PASSWORD`.
-4. Create the public repository `rtonneau/eario-catalog`, the catalog a hub
-   reads by default. Put in its root a `catalog.json` copied from
-   [`docs/catalog/catalog.json`](../catalog/catalog.json), with each
-   `public_key` replaced by the key line (the second line) of the release key's
-   `minisign.pub`.
+4. Done: the public repository `rtonneau/eario-catalog`, the catalog a hub
+   reads by default, holds in its root a `catalog.json` identical to
+   [`docs/catalog/catalog.json`](../catalog/catalog.json), with the key line
+   (the second line) of the release key's `minisign.pub`. Keep the two files
+   the same.
 5. Raise `version` in `[workspace.package]` of `Cargo.toml` (the tag `v0.2.0`
    already exists), commit, tag `v<version>` and push the tag. The `Release`
    workflow builds, signs and attaches the files to a draft.

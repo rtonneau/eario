@@ -2068,12 +2068,11 @@ fn request_from_origin(
 
 /// A hub served in this process that reaches the fake GitHub.
 fn remote_test_hub(root: &Path, fake: &FakeGitHub) -> Result<TestHub, Failure> {
-    let supervisor = Supervisor::with_github(
-        HubDir::at(root),
-        SupervisorOptions::default(),
-        fake_client(fake)?,
-    )?;
-    TestHub::with_supervisor(supervisor)
+    // Keyless, whatever key is compiled in: its update check at start then
+    // never asks for a release of the hub, so the fake GitHub sees only the
+    // requests a test makes.
+    let executable = root.join("eario-hub-under-test");
+    TestHub::with_supervisor(self_updating(root, fake, None, &executable, OLDER_HUB)?)
 }
 
 impl TestHub {
