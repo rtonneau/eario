@@ -717,7 +717,7 @@ dependencies = [
 
 [[package]]
 name = "data-explorer"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "eario",
  "serde_json",
@@ -809,7 +809,7 @@ checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
 
 [[package]]
 name = "eario"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "eario-core",
  "eario-data",
@@ -823,7 +823,7 @@ dependencies = [
 
 [[package]]
 name = "eario-core"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -833,7 +833,7 @@ dependencies = [
 
 [[package]]
 name = "eario-data"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "calamine",
  "criterion",
@@ -847,7 +847,7 @@ dependencies = [
 
 [[package]]
 name = "eario-hub"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "axum",
  "eario-core",
@@ -871,7 +871,7 @@ dependencies = [
 
 [[package]]
 name = "eario-mcp"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "axum",
  "eario-core",
@@ -887,7 +887,7 @@ dependencies = [
 
 [[package]]
 name = "eario-runtime"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "axum",
  "directories",
@@ -1230,7 +1230,7 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
 name = "hello-dashboard"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "eario",
 ]
@@ -3423,7 +3423,7 @@ dependencies = [
 
 [[package]]
 name = "signal-lab"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "eario",
  "serde_json",

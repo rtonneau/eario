@@ -7,14 +7,14 @@
       "slug": "data-explorer",
       "name": "Data Explorer",
       "description": "Explore a CSV, TSV or XLSX file: preview, filter, chart and statistics.",
-      "public_key": "RWS4wIvuY+soll04lyz2VYCwGEzVc3U6a4quGzrG08wm5kEuVcqspklH"
+      "public_key": "RWRJlsf7VWICq8gC9XcdrHOVrY4T6buGljkGrabvgQMfgMizSJeGnV1n"
     },
     {
       "repo": "rtonneau/eario",
       "slug": "signal-lab",
       "name": "Signal Lab",
       "description": "Custom Rust logic: a moving average and histogram of a time series, and per-group aggregates.",
-      "public_key": "RWS4wIvuY+soll04lyz2VYCwGEzVc3U6a4quGzrG08wm5kEuVcqspklH"
+      "public_key": "RWRJlsf7VWICq8gC9XcdrHOVrY4T6buGljkGrabvgQMfgMizSJeGnV1n"
     }
   ]
 }
