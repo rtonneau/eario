@@ -395,9 +395,10 @@ entry with a `slug`); it finds its own executable by name.
 
 Nothing below can be done from the repository's source alone. In this order:
 
-1. Done (2026-11-29): the Eario release key pair, as in
+1. Done (2026-12-14, replacing the key `9628EB63EE8BC0B8` of 2026-11-29,
+   whose secret key was lost before any release was signed): the Eario release key pair, made with `minisign -G -E` (Ed25519; minisign 2 makes SLH-DSA keys without `-E`, which the hub cannot read), as in
    [The signing key](publishing-a-dashboard.md#the-signing-key), key ID
-   `9628EB63EE8BC0B8`. Keep `minisign.key` and a backup outside the
+   `AB026255FBC79649`. Keep `minisign.key` and a backup outside the
    repository.
 2. Done: `crates/eario-hub/eario-release.pub` is that key's `minisign.pub`.
    The hub's unit test accepts only the placeholder or a valid key.
