@@ -51,10 +51,12 @@ Make the key pair once, on your own machine, with
 [minisign](https://jedisct1.github.io/minisign/):
 
 ```text
-minisign -G -p minisign.pub -s minisign.key
+minisign -G -E -p minisign.pub -s minisign.key
 ```
 
-It asks for a password; add `-W` for a key without one. rsign2
+It asks for a password; add `-W` for a key without one. `-E` makes an Ed25519
+key, the only kind a hub reads: from minisign 2.0 on, `-G` without it makes an
+SLH-DSA key (its public key starts with `U0` instead of `RW`). rsign2
 (`cargo install rsign2`) writes the same files:
 
 ```text
